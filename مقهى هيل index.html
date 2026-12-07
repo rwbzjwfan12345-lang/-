@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مقهى هيل – القائمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEFE3; --surface:#F7F8F0; --ink:#241A15; --muted:#645a50;
+  --green:#34503A; --on-green:#F3F1E4; --saffron:#E3A72F; --line:#d3d6c4;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1b1f18;--surface:#242a20;--ink:#efeadb;--muted:#b2ad9c;--green:#a9c79b;--on-green:#1b1f18;--saffron:#e9b546;--line:#363d31;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1b1f18;--surface:#242a20;--ink:#efeadb;--muted:#b2ad9c;--green:#a9c79b;--on-green:#1b1f18;--saffron:#e9b546;--line:#363d31;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:18px;line-height:1.7}
+h1,h2,h3,.logo{font-family:"Reem Kufi","Tajawal",sans-serif;font-weight:700}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.wrap{max-width:900px;margin:auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar2{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-size:26px;color:var(--green)}
+.sm{color:var(--muted)}
+.btn{background:var(--green);color:var(--on-green);border:0;border-radius:999px;padding:10px 28px;font:700 17px inherit;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--saffron);color:#241A15}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+
+/* menu */
+#v1{padding-top:26px;padding-bottom:150px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:transparent;border:2px solid var(--line);color:var(--ink);padding:5px 22px;border-radius:999px;font:inherit;font-size:17px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.items li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.ic{width:50px;height:50px;border-radius:50%;background:var(--saffron);display:grid;place-items:center;font-size:26px;margin-bottom:8px}
+.items b{font-size:20px}
+.items small{display:block;color:var(--muted);font-size:15px;line-height:1.5;min-height:3em}
+.price{display:block;margin-top:8px;font-weight:700;color:var(--green)}
+
+/* order bar */
+.ob{position:fixed;bottom:0;right:0;left:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));z-index:6}
+.ob .in{max-width:900px;margin:auto;display:flex;gap:10px;align-items:center}
+.ob label{white-space:nowrap;font-weight:700}
+.ob input{flex:1;min-width:0;font:inherit;font-size:20px;text-align:center;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#err{max-width:900px;margin:4px auto 0;color:#b3402a;font-size:15px;min-height:1.4em}
+@media (prefers-color-scheme:dark){#err{color:#f08a73}}
+
+/* tracking */
+#v2{padding-top:20px;padding-bottom:40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.timer{font-family:"Reem Kufi",sans-serif;font-size:clamp(64px,18vw,110px);text-align:center;color:var(--green);line-height:1.15;direction:ltr}
+.prog{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 26px}
+.prog i{display:block;height:100%;width:0;background:var(--saffron);transition:width .4s}
+.arena{position:relative;height:280px;overflow:hidden;border-radius:18px;background:var(--surface);border:1px solid var(--line);margin:10px 0}
+.bn{position:absolute;top:-50px;font-size:36px;line-height:1;background:none;border:0;padding:8px;cursor:pointer;animation:fall linear forwards;touch-action:manipulation}
+@keyframes fall{to{top:290px}}
+.ready{position:fixed;inset:0;z-index:20;background:var(--saffron);color:#241A15;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:24px;animation:fl 1s ease-in-out infinite alternate}
+.ready .big{font-size:96px}
+.ready .btn{background:#241A15;color:#F3F1E4}
+@keyframes fl{to{background:#f5cf6f}}
+@media (prefers-reduced-motion:reduce){.ready{animation:none}}
+.top{flex-wrap:wrap;gap:8px}
+.top .btn{padding:6px 16px;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar2"><span class="logo">مقهى هيل</span><span class="sm" id="hd">قائمة المشروبات</span></div></header>
+
+<main id="v1" class="wrap">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <ul class="items" id="items"></ul>
+</main>
+
+<form class="ob" id="ob" novalidate>
+  <div class="in">
+    <label for="no">رقم الطلب</label>
+    <input id="no" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="مثال: 127">
+    <button class="btn" type="submit">تم الطلب</button>
+  </div>
+  <p id="err" role="alert"></p>
+</form>
+
+<section id="v2" class="wrap" hidden>
+  <div class="top"><h2>طلب رقم <span id="ono"></span></h2><span><button class="btn ghost" id="vo" type="button">🔊 الصوت: مفعّل</button> <button class="btn ghost" id="back" type="button">رجوع للقائمة</button></span></div>
+  <p>نحضّر قهوتك الآن. الوقت المتبقي:</p>
+  <div class="timer" id="tm" role="timer">00:00</div>
+  <div class="prog"><i id="pb"></i></div>
+  <h3>العب أثناء الانتظار</h3>
+  <p>المس حبات القهوة قبل أن تسقط، والفنجان ☕ بثلاث نقاط. النقاط: <b id="sc">0</b> | الأفضل: <b id="bs">0</b></p>
+  <div class="arena" id="ar"></div>
+</section>
+
+<div class="ready" id="rd" hidden>
+  <div class="big">☕</div><h1>قهوتك جاهزة!</h1>
+  <p>تفضل بالاستلام من الكاونتر. رقم طلبك <b id="rn"></b></p>
+  <button class="btn" id="ok" type="button">استلمت طلبي</button>
+</div>
+
+<script>
+const PREP=4*60000; /* مدة التحضير: ٤ دقائق (عدّلها حسب مقهاك) */
+const $=id=>document.getElementById(id);
+const MENU={
+  "قهوة ساخنة":["☕",[["إسبريسو","ثنائي، حبوب إثيوبية",12],["لاتيه","حليب مبخّر مع رغوة ناعمة",18],["كابتشينو","ثلث إسبريسو وثلث حليب وثلث رغوة",17],["قهوة سعودية","بالهيل والزعفران مع التمر",15]]],
+  "قهوة باردة":["🧊",[["آيس لاتيه","إسبريسو وحليب بارد على ثلج",19],["كولد برو","منقوعة ١٨ ساعة",20],["أفوغاتو","آيس كريم فانيلا مع إسبريسو",22],["موكا مثلجة","شوكولاتة داكنة وإسبريسو",21]]],
+  "حلويات":["🍰",[["كرواسون زبدة","طازج كل صباح",14],["تشيز كيك","بصلصة التوت",24],["كيك التمر","مع كريمة القهوة",20],["كوكيز شوكولاتة","دافئ من الفرن",10]]]
+};
+const tabs=$('tabs'),items=$('items');
+function show(c){
+  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===c));
+  const [ic,list]=MENU[c];
+  items.innerHTML=list.map(([n,d,p])=>`<li><div class="ic">${ic}</div><b>${n}</b><small>${d}</small><span class="price">${p} ر.س</span></li>`).join('');
+}
+Object.keys(MENU).forEach(c=>{const b=document.createElement('button');b.className='tab';b.type='button';b.role='tab';b.textContent=c;b.onclick=()=>show(c);tabs.appendChild(b)});
+show(Object.keys(MENU)[0]);
+
+let ord=null,iv=null,gt=null,sc=0,bs=0,ac=null;
+function save(){try{ord?localStorage.setItem('hill-ord2',JSON.stringify(ord)):localStorage.removeItem('hill-ord2')}catch(e){}}
+function view(n){$('v1').hidden=n!=1;$('ob').hidden=n!=1;$('v2').hidden=n!=2;$('hd').textContent=n==1?'قائمة المشروبات':'تتبع الطلب';window.scrollTo(0,0)}
+
+$('ob').onsubmit=e=>{
+  e.preventDefault();
+  const v=$('no').value.trim();
+  if(!/^\d{1,4}$/.test(v)){$('err').textContent='أدخل رقم الطلب كما يظهر في إيصالك (أرقام فقط).';$('no').focus();return}
+  $('err').textContent='';
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(x){}
+  try{const u=new SpeechSynthesisUtterance('ا');u.volume=0;speechSynthesis.speak(u)}catch(x){}
+  let s=null;try{s=JSON.parse(localStorage.getItem('hill-ord2'))}catch(x){}
+  ord=(s&&s.no===v&&s.end>Date.now())?s:{no:v,end:Date.now()+PREP,dur:PREP};
+  save();track();
+};
+function track(){
+  $('ono').textContent=ord.no;$('rn').textContent=ord.no;$('rd').hidden=true;
+  view(2);startG();clearInterval(iv);iv=setInterval(tick,250);tick();
+}
+function tick(){
+  const l=ord.end-Date.now();if(l<=0)return done();
+  const s=Math.ceil(l/1000);
+  $('tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('pb').style.width=(100-l/ord.dur*100)+'%';
+}
+function beep(){
+  if(!ac)return;
+  [0,.25,.5].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.2);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.2)});
+}
+let voiceOn=true,rep=null;
+function speak(){
+  if(!voiceOn||!('speechSynthesis' in window))return;
+  try{
+    speechSynthesis.cancel();
+    const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith('ar'));
+    for(let i=0;i<2;i++){
+      const u=new SpeechSynthesisUtterance('تم تجهيز الطلب');
+      u.lang='ar-SA';if(v)u.voice=v;u.rate=.9;u.pitch=1;u.volume=1;
+      speechSynthesis.speak(u);
+    }
+  }catch(x){}
+}
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400,150,800])}catch(x){}};
+$('vo').onclick=()=>{voiceOn=!voiceOn;$('vo').textContent=voiceOn?'🔊 الصوت: مفعّل':'🔇 الصوت: متوقف'};
+function done(){
+  clearInterval(iv);stopG();$('tm').textContent='00:00';$('pb').style.width='100%';
+  $('rd').hidden=false;beep();speak();vib();
+  clearInterval(rep);rep=setInterval(()=>{speak();vib()},9000);
+  ord=null;save();
+}
+$('ok').onclick=()=>{clearInterval(rep);try{speechSynthesis.cancel()}catch(x){}$('rd').hidden=true;$('no').value='';view(1)};
+$('back').onclick=()=>{clearInterval(iv);stopG();view(1);$('no').value=ord?ord.no:''};
+
+function stopG(){clearInterval(gt);gt=null;$('ar').innerHTML=''}
+function startG(){
+  stopG();sc=0;$('sc').textContent=0;
+  gt=setInterval(()=>{
+    const b=document.createElement('button'),g=Math.random()<.15;
+    b.className='bn';b.textContent=g?'☕':'🫘';b.setAttribute('aria-label','حبة قهوة');
+    b.style.left=Math.random()*85+'%';b.style.animationDuration=(2+Math.random()*1.8)+'s';
+    b.onpointerdown=()=>{sc+=g?3:1;$('sc').textContent=sc;if(sc>bs){bs=sc;$('bs').textContent=bs}b.remove()};
+    b.onanimationend=()=>b.remove();$('ar').appendChild(b);
+  },650);
+}
+try{const s=JSON.parse(localStorage.getItem('hill-ord2'));if(s&&s.end>Date.now()){ord=s;$('no').value=s.no;track()}}catch(x){}
+</script>
+</body>
+</html>
